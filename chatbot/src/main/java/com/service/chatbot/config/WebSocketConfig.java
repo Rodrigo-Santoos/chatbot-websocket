@@ -7,9 +7,10 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 
 import com.service.chatbot.chat.ChatWebSocketHandler;
 
-@Configuration
-@EnableWebSocket
+@Configuration //dizendo para o spring que uma classe de configuracao
+@EnableWebSocket //ativa o websocket
 public class WebSocketConfig implements WebSocketConfigurer {
+	
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(new ChatWebSocketHandler(), "/ws/chat")
